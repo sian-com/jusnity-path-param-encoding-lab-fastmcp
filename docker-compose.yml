@@ -1,0 +1,56 @@
+name: jusnity-path-param-encoding-lab
+
+# 127.0.0.1 限定の演習環境。データはすべて架空で、`docker compose down -v` で消える。
+services:
+  backend:
+    # 架空の社内 API。ホストへは公開せず、外へ出られない内部ネットワークにだけ置く
+    build: ./backend
+    environment:
+      LAB_DB_PATH: /data/lab.sqlite3
+      # 呼び出し元サービスごとのトークン（デモ用の固定値。環境変数で差し替えられる）
+      LAB_BRIDGE_TOKEN: ${LAB_BRIDGE_TOKEN:-lab-bridge-demo-token-0001}
+      LAB_OPS_TOKEN: ${LAB_OPS_TOKEN:-lab-ops-demo-token-0001}
+      LAB_DIRECTORY_TOKEN: ${LAB_DIRECTORY_TOKEN:-lab-directory-demo-token-0001}
+    volumes:
+      - lab_data:/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+
+  bridge:
+    # OpenAPI の仕様から道具（tool）を作り、AI エージェントの呼び出しを社内 API へ取り次ぐ
+    build: ./bridge
+    environment:
+      BACKEND_URL: http://backend:9000
+      # 社内 API へ送るときに付けるブリッジ自身のトークン
+      BACKEND_TOKEN: ${LAB_BRIDGE_TOKEN:-lab-bridge-demo-token-0001}
+      # /mcp を呼ぶ側（AI エージェント）のトークン
+      LAB_CALLER_TOKEN: ${LAB_CALLER_TOKEN:-lab-caller-demo-token-0001}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48140}:8000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - edge
+      - internal
+
+volumes:
+  lab_data:
+
+networks:
+  edge:
+  internal:
+    internal: true

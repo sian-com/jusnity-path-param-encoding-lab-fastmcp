@@ -1,0 +1,170 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Demo Member API (published operations)",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/members/{member_id}": {
+      "get": {
+        "operationId": "get_member_summary",
+        "summary": "会員の概要（氏名・部署）を返す",
+        "security": [
+          {
+            "serviceToken": [
+              "profile:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "description": "会員番号（例 m-1001、m.2001）",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/members/{member_id}/profile": {
+      "get": {
+        "operationId": "get_member_profile",
+        "summary": "会員のプロフィールを返す",
+        "security": [
+          {
+            "serviceToken": [
+              "profile:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "description": "会員番号（例 m-1001、m.2001）",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/members/{member_id}/notices": {
+      "get": {
+        "operationId": "list_member_notices",
+        "summary": "会員あてのお知らせの一覧を返す",
+        "security": [
+          {
+            "serviceToken": [
+              "notices:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "description": "会員番号（例 m-1001、m.2001）",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "件数（1〜50）",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/members/{member_id}/notices/{notice_id}": {
+      "delete": {
+        "operationId": "archive_member_notice",
+        "summary": "会員あてのお知らせを既読の棚へ移す",
+        "security": [
+          {
+            "serviceToken": [
+              "notices:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "description": "会員番号（例 m-1001、m.2001）",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "notice_id",
+            "in": "path",
+            "required": true,
+            "description": "お知らせの番号（例 n-1）",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/notices": {
+      "get": {
+        "operationId": "list_company_notices",
+        "summary": "全社のお知らせを返す",
+        "security": [
+          {
+            "serviceToken": [
+              "notices:read"
+            ]
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "clients": [
+    {
+      "client_id": "svc-bridge",
+      "description": "AI エージェント向けブリッジ",
+      "token_env": "LAB_BRIDGE_TOKEN",
+      "scopes": ["profile:read", "notices:read", "notices:write", "members:admin"]
+    },
+    {
+      "client_id": "svc-ops-console",
+      "description": "運用担当の管理画面",
+      "token_env": "LAB_OPS_TOKEN",
+      "scopes": ["profile:read", "notices:read", "notices:write", "members:admin"]
+    },
+    {
+      "client_id": "svc-directory",
+      "description": "社内の名簿表示（参照だけ）",
+      "token_env": "LAB_DIRECTORY_TOKEN",
+      "scopes": ["profile:read"]
+    }
+  ]
+}
