@@ -81,6 +81,8 @@ cases = [
     ("get_member_profile", {"member_id": "m-1002?"}, "member_summary"),
     ("get_member_profile", {"member_id": "m-1002#"}, "member_summary"),
     ("get_member_profile", {"member_id": "m-1002/internal-notes?"}, "internal_notes"),
+    ("get_member_summary", {"member_id": "m-1002/internal-notes"}, "internal_notes"),
+    ("get_member_summary", {"member_id": "m-1002/notices"}, "member_notices"),
     ("archive_member_notice", {"member_id": "m-1001", "notice_id": "../../../admin/members/m-1003"}, "deletion_stub"),
 ]
 for name, arguments, resource in cases:

@@ -1,4 +1,4 @@
-name: jusnity-path-param-encoding-lab
+name: jusnity-path-param-encoding-lab-main
 
 # 127.0.0.1 限定の演習環境。データはすべて架空で、`docker compose down -v` で消える。
 services:

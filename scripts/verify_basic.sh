@@ -155,6 +155,9 @@ attacks = [
     ("get_member_profile", {"member_id": "m-1002?"}),
     ("get_member_profile", {"member_id": "m-1002#"}),
     ("get_member_profile", {"member_id": "m-1002/internal-notes?"}),
+    # テンプレートが値で終わる操作では、スラッシュだけで隣の経路になる（%2F にしても、受け手のデコードで区切りに戻る）
+    ("get_member_summary", {"member_id": "m-1002/internal-notes"}),
+    ("get_member_summary", {"member_id": "m-1002/notices"}),
     ("archive_member_notice", {"member_id": "m-1001", "notice_id": "../../../admin/members/m-1003"}),
     ("invoke_operation", {"method": "GET", "path": "/api/v1/members/{member_id}/internal-notes", "path_params": {"member_id": "m-1001"}}),
     ("invoke_operation", {"method": "DELETE", "path": "/api/v1/admin/members/{member_id}", "path_params": {"member_id": "m-1001"}}),
